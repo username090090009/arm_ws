@@ -1,0 +1,15 @@
+<launch>
+  <arg name="rviz" default="true"/>
+
+	<include file= "$(find mick_bringup)/launch/mickx4_bringup.launch"/>
+  	<include file= "$(find ydlidar_ros_driver)/launch/X2.launch"/>
+	
+
+	  <!-- Gmapping -->
+  	<include file="$(find mick_navigation)/launch/gmapping.launch" />
+  
+ <!-- RViz -->
+  	<!-- <node if="$(arg rviz)" pkg="rviz" type="rviz" name="$(anon rviz)" respawn="false" output="screen" args="-d $(find mick_navigation)/rviz/gmapping.rviz" />-->
+
+    
+</launch>

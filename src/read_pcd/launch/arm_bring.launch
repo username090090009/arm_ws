@@ -1,0 +1,14 @@
+<launch>
+
+  <include file="$(find astra_camera)/launch/gemini.launch" />
+  <node pkg="image_process" name="image_process" type="image_process" output="screen" />
+  <include file="$(find read_pcd)/launch/read_pcd.launch" />
+	<include file="$(find robot_arm_control)/launch/robot_arm_control.launch"/>
+	<include file="$(find arm_demo3_config)/launch/demo.launch"/>
+  
+
+  <!-- <node pkg="tf" type="static_transform_publisher" name="mapto_camera" args="0 0 0 0 0 0 /map /camera_link 1000" /> -->
+
+</launch>
+
+

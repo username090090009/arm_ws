@@ -1,0 +1,4 @@
+<launch>
+	<include file="$(find robot_arm_control)/launch/robot_arm_control.launch"/>
+	<include file="$(find arm_demo3_config)/launch/demo.launch"/>
+</launch>

@@ -1,0 +1,16 @@
+<?xml version="1.0"?>
+<launch>
+
+  <!-- send robot urdf to param server -->
+  <!--<arg name="model" default="$(find robot_arm_description)/urdf/robot_arm.urdf"/>-->
+  <arg name="model" default="$(find arm_demo3_config)/urdf/arm.xacro"/>
+  <param name="robot_description" command="$(find xacro)/xacro  $(arg model)" />
+  <rosparam command="load" file="$(find robot_arm_control)/config/arm_controllers.yaml" />
+
+    <!--Spawn Controller-->
+  <node name="robot_controller_spawner" pkg="controller_manager" type="spawner"  respawn ="false" output="screen"
+    args="joint_state_controller  arm_controller"/>
+
+  <node name="robot_arm_ros_control" pkg="robot_arm_control" type="robot_arm_ros_control" output="screen"/>
+  <!--node name="move_home_pub" pkg="robot_arm_control" type="move_home_pub.py"/>-->
+</launch>
